@@ -2,6 +2,10 @@ import { useEffect, useState } from 'react';
 import axios from 'axios';
 import './App.css';
 
+const api = axios.create({
+  baseURL: import.meta.env.VITE_API_URL,
+});
+
 function App() {
   const [items, setItems] = useState([]);
   const [name, setName] = useState('');
@@ -12,7 +16,7 @@ function App() {
   const fetchItems = async () => {
     try {
       setError('');
-      const res = await axios.get('/api/items');
+      const res = await api.get('/api/items');
       setItems(res.data);
     } catch (err) {
       setError(
@@ -33,7 +37,7 @@ function App() {
 
     try {
       setError('');
-      await axios.post('/api/items', {
+      await api.post('/api/items', {
         name: name.trim(),
         quantity: Number(quantity) || 0,
       });
@@ -48,7 +52,7 @@ function App() {
   const handleDelete = async (id) => {
     try {
       setError('');
-      await axios.delete(`/api/items/${id}`);
+      await api.delete(`/api/items/${id}`);
       setItems((prev) => prev.filter((item) => item._id !== id));
     } catch (err) {
       setError('Could not delete the item.');
